@@ -1,0 +1,148 @@
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f7f7f7;
+}
+
+/* Navbar */
+.navbar{
+  position:sticky;
+  top:0;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  z-index:1000;
+}
+
+.navbar.scrolled{
+  box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+  color:#ff385c;
+}
+
+.search-pill{
+  display:flex;
+  gap:10px;
+  border:1px solid #ddd;
+  padding:8px 15px;
+  border-radius:30px;
+}
+
+.search-btn{
+  background:#ff385c;
+  color:white;
+  border:none;
+  border-radius:50%;
+  padding:5px 8px;
+}
+
+.nav-right{
+  display:flex;
+  gap:15px;
+}
+
+/* Categories */
+.categories{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:20px;
+}
+
+.categories button{
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  cursor:pointer;
+}
+
+/* Cards */
+.cards{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  width:260px;
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.3s;
+}
+
+.card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 8px 20px rgba(0,0,0,0.15);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+  transition:0.4s;
+}
+
+.card:hover img{
+  transform:scale(1.1);
+}
+
+.card-content{
+  padding:10px;
+}
+
+.price{
+  font-weight:bold;
+}
+
+/* Heart */
+.img-box{
+  position:relative;
+}
+
+.heart{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:white;
+  padding:5px 8px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.heart.active{
+  color:red;
+}
+
+/* Loader */
+.skeleton{
+  height:250px;
+  background:linear-gradient(90deg,#eee,#ddd,#eee);
+  background-size:200% 100%;
+  animation:loading 1.5s infinite;
+}
+
+@keyframes loading{
+  0%{background-position:200% 0;}
+  100%{background-position:-200% 0;}
+}
+
+/* Mobile */
+@media(max-width:768px){
+  .card{
+    width:100%;
+  }
+}

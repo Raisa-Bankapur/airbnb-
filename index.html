@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbnb Clone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:#f7f7f7;
+}
+
+/* NAVBAR */
+.navbar{
+  position:sticky;
+  top:0;
+  background:white;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  box-shadow:0 2px 10px rgba(0,0,0,0.05);
+}
+
+.logo{
+  color:#ff385c;
+  font-weight:bold;
+}
+
+/* FILTERS */
+.categories{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  padding:20px;
+}
+
+.categories button{
+  padding:8px 15px;
+  border:none;
+  border-radius:20px;
+  background:white;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.categories button:hover{
+  background:#ff385c;
+  color:white;
+}
+
+/* GRID */
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:20px;
+  padding:20px 40px;
+}
+
+/* CARD */
+.card{
+  background:white;
+  border-radius:15px;
+  overflow:hidden;
+  transition:0.3s;
+  box-shadow:0 3px 10px rgba(0,0,0,0.08);
+}
+
+.card:hover{
+  transform:translateY(-5px);
+}
+
+.card img{
+  width:100%;
+  height:160px;
+  object-fit:cover;
+}
+
+.card-content{
+  padding:10px;
+}
+
+.price{
+  font-weight:bold;
+}
+
+/* HEART */
+.img-box{
+  position:relative;
+}
+
+.heart{
+  position:absolute;
+  top:10px;
+  right:10px;
+  background:white;
+  padding:5px 8px;
+  border-radius:50%;
+  cursor:pointer;
+}
+
+.heart.active{
+  color:red;
+}
+
+/* LOADER */
+.skeleton{
+  height:250px;
+  background:linear-gradient(90deg,#eee,#ddd,#eee);
+  background-size:200% 100%;
+  animation:loading 1.5s infinite;
+  border-radius:15px;
+}
+
+@keyframes loading{
+  0%{background-position:200% 0;}
+  100%{background-position:-200% 0;}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .cards{
+    padding:15px;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar">
+  <h2 class="logo">airbnb</h2>
+</header>
+
+<!-- FILTERS -->
+<section class="categories">
+  <button onclick="filterData('all')">All</button>
+  <button onclick="filterData('villa')">Villas</button>
+  <button onclick="filterData('beach')">Beach</button>
+  <button onclick="filterData('apartment')">Apartment</button>
+</section>
+
+<!-- LOADER -->
+<section class="cards" id="loader">
+  <div class="card skeleton"></div>
+  <div class="card skeleton"></div>
+  <div class="card skeleton"></div>
+</section>
+
+<!-- CARDS -->
+<section class="cards" id="card-container" style="display:none;"></section>
+
+<script>
+
+// 🔥 FINAL SAFE DATA (100% WORKING IMAGES)
+const properties = [
+  {name:"Luxury Villa", type:"villa", location:"Goa", price:5000, rating:4.8, image:"https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=600"},
+  
+  {name:"Sea Villa", type:"villa", location:"Goa", price:6000, rating:4.7, image:"https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600"},
+
+  {name:"Beach House", type:"beach", location:"Kerala", price:7000, rating:4.9, image:"https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=600"},
+
+  {name:"Ocean Stay", type:"beach", location:"Goa", price:6500, rating:4.8, image:"https://images.unsplash.com/photo-1493558103817-58b2924bce98?w=600"},
+
+  {name:"Modern Apartment", type:"apartment", location:"Bangalore", price:3200, rating:4.5, image:"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=600"},
+
+  {name:"City Flat", type:"apartment", location:"Mumbai", price:4000, rating:4.6, image:"https://images.unsplash.com/photo-1501183638710-841dd1904471?w=600"},
+
+  {name:"Cabin Stay", type:"villa", location:"Manali", price:3800, rating:4.6, image:"https://images.unsplash.com/photo-1501785888041-af3ef285b470?w=600"},
+
+  {name:"Lake House", type:"villa", location:"Kashmir", price:6500, rating:4.9, image:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=600"},
+
+  {name:"Forest Stay", type:"villa", location:"Coorg", price:4200, rating:4.7, image:"https://images.unsplash.com/photo-1449844908441-8829872d2607?w=600"},
+
+  {name:"Hill View", type:"villa", location:"Ooty", price:3900, rating:4.6, image:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?w=600"}
+];
+
+const container = document.getElementById("card-container");
+const loader = document.getElementById("loader");
+
+// SHOW DATA
+function showData(data){
+  container.innerHTML="";
+  data.forEach(p=>{
+    container.innerHTML += `
+      <div class="card">
+        <div class="img-box">
+          <img src="${p.image}">
+          <span class="heart">♡</span>
+        </div>
+        <div class="card-content">
+          <h3>${p.name}</h3>
+          <p>${p.location}</p>
+          <p class="price">₹${p.price} / night</p>
+          <span>⭐ ${p.rating}</span>
+        </div>
+      </div>
+    `;
+  });
+}
+
+// FILTER FUNCTION
+function filterData(type){
+  if(type==="all"){
+    showData(properties);
+  }else{
+    showData(properties.filter(p=>p.type===type));
+  }
+}
+
+// LOADER
+setTimeout(()=>{
+  loader.style.display="none";
+  container.style.display="grid";
+  showData(properties);
+},2000);
+
+// HEART LIKE
+document.addEventListener("click",(e)=>{
+  if(e.target.classList.contains("heart")){
+    e.target.classList.toggle("active");
+    e.target.innerText = e.target.classList.contains("active") ? "♥" : "♡";
+  }
+});
+
+</script>
+
+</body>
+</html>
